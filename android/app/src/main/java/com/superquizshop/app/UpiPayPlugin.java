@@ -1,4 +1,4 @@
-package com.triviaverse.app;
+package com.superquizshop.app;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;

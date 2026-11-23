@@ -13,8 +13,8 @@ const cinzel = Cinzel({ subsets: ["latin"], weight: "700", display: "swap", vari
 const yatra = Yatra_One({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-yatra" });
 
 export const metadata: Metadata = {
-  title: "Triviaverse — Daily Quizzes & Knowledge Challenges",
-  description: "Triviaverse: free daily multiple-choice quizzes, timed challenges and knowledge building.",
+  title: "Matka 777 — Trusted Online Matka App",
+  description: "Matka 777: Play online Matka games with fast results, instant UPI deposit & withdrawal.",
   icons: {
     icon: [
       { url: "/icon.png", sizes: "512x512", type: "image/png" },

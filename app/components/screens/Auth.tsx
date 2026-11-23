@@ -9,7 +9,7 @@ import { useStore } from "../../lib/store";
 import { Logo } from "../Logo";
 import { IconField, whatsappLink } from "../ui";
 
-export function Splash({ onDone }: { onDone: () => void }) {
+export function Splash({ onDone, quiz }: { onDone: () => void; quiz?: boolean }) {
   const { state, reloadFromCloud } = useStore();
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
@@ -22,9 +22,11 @@ export function Splash({ onDone }: { onDone: () => void }) {
     return () => window.clearTimeout(t);
   }, []);
 
+  const activeQuiz = quiz !== undefined ? quiz : isQuizMode(state);
+
   return (
     <div className="min-h-dvh grid place-items-center page-blue">
-      <div className="pop"><Logo size={52} boxed quiz={isQuizMode(state)} /></div>
+      <div className="pop"><Logo size={52} boxed quiz={activeQuiz} /></div>
     </div>
   );
 }

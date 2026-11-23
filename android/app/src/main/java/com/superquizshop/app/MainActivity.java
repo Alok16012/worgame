@@ -1,4 +1,4 @@
-package com.triviaverse.app;
+package com.superquizshop.app;
 
 import android.os.Bundle;
 

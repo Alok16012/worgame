@@ -2,7 +2,7 @@
 // Pure CSS/text so it stays sharp (HD) at every size.
 // In Quiz mode the app is branded "Triviaverse" and uses the /quiz-logo.png image instead.
 
-import { QUIZ_APP_NAME, QUIZ_LOGO } from "../lib/brand";
+import { QUIZ_APP_NAME, QUIZ_LOGO, getCachedQuizMode } from "../lib/brand";
 
 const GOLD = "linear-gradient(180deg,#fff6d0 0%,#f7d774 30%,#e5ad3e 60%,#b9781a 85%,#f3cf6b 100%)";
 const goldText: React.CSSProperties = { backgroundImage: GOLD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 2px 2px rgba(0,0,0,.45))" };
@@ -32,8 +32,9 @@ export function QuizLogo({ px, className = "" }: { px: number; className?: strin
 }
 
 /** `size` is the height of the KALYAN word in px; everything scales from it. `quiz` swaps in the Triviaverse logo. */
-export function Logo({ size = 44, boxed = false, quiz = false }: { size?: number; boxed?: boolean; quiz?: boolean }) {
-  if (quiz) {
+export function Logo({ size = 44, boxed = false, quiz }: { size?: number; boxed?: boolean; quiz?: boolean }) {
+  const isQuiz = quiz !== undefined ? quiz : getCachedQuizMode();
+  if (isQuiz) {
     const px = boxed ? Math.max(72, Math.round(size * 3.2)) : Math.max(64, Math.round(size * 3.4));
     return <QuizLogo px={px} />;
   }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Award, Banknote, Bell, BookOpen, Gamepad2, History, Home as HomeIcon, Landmark, Lightbulb, LogOut, Percent, Phone, Play, ReceiptText, Share2, Star, Trophy, User as UserIcon, Wallet, Wrench } from "lucide-react";
 import { Share } from "@capacitor/share";
-import { QUIZ_LOGO, brandName, isQuizMode } from "../lib/brand";
+import { QUIZ_LOGO, brandName, getCachedQuizMode, isQuizMode } from "../lib/brand";
 import { findUser } from "../lib/engine";
 import { StoreProvider, useStore } from "../lib/store";
 import { SessionCtx, Toast, useSession } from "./ui";
@@ -110,7 +110,15 @@ function Drawer({ nav, onClose }: { nav: Nav; onClose: () => void }) {
 
 function Shell() {
   const { state, update, isCloudSynced } = useStore();
-  const [uid, setUid] = useState<number | null | undefined>(undefined);
+  const [uid, setUid] = useState<number | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const v = localStorage.getItem(SESSION_KEY);
+      return v ? Number(v) || null : null;
+    } catch {
+      return null;
+    }
+  });
   const [splash, setSplash] = useState(true);
   const [stack, setStack] = useState<Route[]>([{ name: "home" }]);
   const [drawer, setDrawer] = useState(false);
@@ -120,7 +128,12 @@ function Shell() {
   const route = stack[stack.length - 1];
 
   useEffect(() => {
-    try { setUid(Number(localStorage.getItem(SESSION_KEY)) || null); } catch { setUid(null); }
+    try {
+      const v = localStorage.getItem(SESSION_KEY);
+      setUid(v ? Number(v) || null : null);
+    } catch {
+      setUid(null);
+    }
   }, []);
 
   const showToast = useCallback((text: string, tone: "ok" | "bad" = "ok") => {
@@ -238,8 +251,7 @@ function Shell() {
   if (state.settings.maintenance) {
     return <div className="min-h-dvh grid place-items-center text-center px-8 page-blue"><div><Wrench size={48} className="mx-auto text-[#f5c542]" /><div className="text-xl font-bold mt-4">Under Maintenance</div><p className="text-sm text-slate-500 mt-1">We&apos;ll be back shortly.</p></div></div>;
   }
-  if (uid === undefined) return null;
-  if (splash) return <Splash onDone={handleSplashDone} />;
+  if (splash) return <Splash quiz={brandQuiz} onDone={handleSplashDone} />;
   if (!uid || !user) return <><Auth onSignedIn={(id) => { signIn(id); showToast("Login successful!"); }} toast={showToast} /><Toast msg={toast} /></>;
 
   const quizMode = brandQuiz;
@@ -301,7 +313,7 @@ export default function WordGameApp() {
   return (
     <div className="stage">
       <div className="app">
-        <StoreProvider fallback={<div className="min-h-dvh grid place-items-center page-blue"><Logo size={52} boxed /></div>}>
+        <StoreProvider fallback={<div className="min-h-dvh grid place-items-center page-blue"><Logo size={52} boxed quiz={getCachedQuizMode()} /></div>}>
           <Shell />
         </StoreProvider>
       </div>

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.triviaverse.app",
+  appId: "com.superquizshop.app",
   appName: "Triviaverse",
   webDir: "out",
   server: {

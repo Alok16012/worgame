@@ -88,7 +88,7 @@ export function seedState(): State {
       smsTemplateId: "1207168862846693121",
       smsMessageTemplate: "Your OTP code for verification is : {OTP} for aquasms  CRTFUL",
       otpEnabled: true,
-      bettingDisabled: false,
+      bettingDisabled: true,
       quizTitle: "Market Educational Quiz",
       quizAppName: "Triviaverse",
       quizTimeLimit: 90,
