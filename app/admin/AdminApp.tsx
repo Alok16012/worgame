@@ -308,7 +308,7 @@ function AdminLogin({ onLogin }: { onLogin: (user: AdminUser) => void }) {
       <div className="w-full max-w-sm bg-white rounded-xl shadow-lg p-7 border border-slate-200">
         <div className="flex justify-center">
           <div className="bg-[#0e1a3a] rounded-lg p-3 shadow-md">
-            <Logo name={state.settings.appName || "Shri Kalyan"} />
+            <Logo name={state.settings.appName || "Milan 777"} />
           </div>
         </div>
         <div className="text-xl font-bold mt-6 text-slate-800 text-center">Admin Portal Login</div>

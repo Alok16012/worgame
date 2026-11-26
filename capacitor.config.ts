@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.superquizshop.app",
-  appName: "Triviaverse",
+  appName: "Milan 777",
   webDir: "out",
   server: {
     androidScheme: "https",

@@ -54,7 +54,11 @@ function normalize(s: State): State {
     if (s.settings.autoUpi === undefined) s.settings.autoUpi = false;
     if (s.settings.bettingDisabled === undefined) s.settings.bettingDisabled = true;
     if (s.settings.quizTitle === undefined) s.settings.quizTitle = "Market Educational Quiz";
-    if (!s.settings.quizAppName) s.settings.quizAppName = "Triviaverse";
+    if (!s.settings.quizAppName || s.settings.quizAppName === "Triviaverse") s.settings.quizAppName = "Milan 777";
+    if (!s.settings.appName || s.settings.appName === "Shri Kalyan") s.settings.appName = "Milan 777";
+    if (!s.settings.marquee || s.settings.marquee.includes("SHRI KALYAN")) {
+      s.settings.marquee = "WELCOME TO MILAN 777 • Fast Results • 24x7 Instant Deposit & Withdrawal";
+    }
     if (s.settings.quizTimeLimit === undefined) s.settings.quizTimeLimit = 90;
     if (s.settings.otpEnabled === undefined) s.settings.otpEnabled = true;
     if (

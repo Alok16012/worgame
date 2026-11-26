@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Triviaverse</string>
-    <string name="title_activity_main">Triviaverse</string>
+    <string name="app_name">Milan 777</string>
+    <string name="title_activity_main">Milan 777</string>
     <string name="package_name">com.superquizshop.app</string>
     <string name="custom_url_scheme">com.superquizshop.app</string>
 </resources>

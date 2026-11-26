@@ -69,8 +69,8 @@ export function seedState(): State {
     audit: [],
     ideas: [],
     settings: {
-      appName: "Shri Kalyan",
-      marquee: "WELCOME TO SHRI KALYAN • Fast Results • 24x7 Instant Deposit & Withdrawal",
+      appName: "Milan 777",
+      marquee: "WELCOME TO MILAN 777 • Fast Results • 24x7 Instant Deposit & Withdrawal",
       website: "",
       minDeposit: 100,
       maxDeposit: 100000,
@@ -90,7 +90,7 @@ export function seedState(): State {
       otpEnabled: true,
       bettingDisabled: true,
       quizTitle: "Market Educational Quiz",
-      quizAppName: "Triviaverse",
+      quizAppName: "Milan 777",
       quizTimeLimit: 90,
       demoMode: false, // Real live mode
       maintenance: false,
@@ -105,8 +105,8 @@ export function seedState(): State {
         "1. Deposit money in your wallet from Deposit Fund.\n2. Tap Play on any market that is open.\n3. Choose a game type: Single Ank, Jodi, Single/Double/Triple Pana, Half or Full Sangam.\n4. Choose OPEN or CLOSE session, type your amount on the numbers you want and tap Submit Bids.\n5. Results are declared at the market's OPEN and CLOSE time, e.g. 123-65-456.\n6. Winning amount (bid × rate) is added to your wallet automatically. Withdraw to your bank in withdraw time.",
       video: "https://youtube.com/",
       sliders: [
-        { id: 1, title: "शुभ लाभ", sub: "Shri Kalyan • Fast results • Instant withdrawal", c1: "#7a1212", c2: "#c2410c" },
-        { id: 2, title: "Shri Kalyan Matka", sub: "Fast results • Instant withdrawal", c1: "#1f45a8", c2: "#7a1d3a" },
+        { id: 1, title: "शुभ लाभ", sub: "Milan 777 • Fast results • Instant withdrawal", c1: "#7a1212", c2: "#c2410c" },
+        { id: 2, title: "Milan 777 Matka", sub: "Fast results • Instant withdrawal", c1: "#1f45a8", c2: "#7a1d3a" },
         { id: 3, title: "Starline every hour", sub: "12 results daily from 10 AM", c1: "#0e1433", c2: "#5b3df5" },
       ],
       withdraw: { days: [0, 1, 2, 3, 4, 5, 6], from: "00:00", to: "23:59" },
@@ -190,8 +190,8 @@ export function seedState(): State {
   s.notices = [
     {
       id: nid(s),
-      title: "Welcome to Shri Kalyan",
-      msg: "Welcome to Shri Kalyan Official App. 24x7 Fast Results, Deposits & Instant Withdrawals.",
+      title: "Welcome to Milan 777",
+      msg: "Welcome to Milan 777 Official App. 24x7 Fast Results, Deposits & Instant Withdrawals.",
       target: "All Users",
       date: today,
       time: "10:00",

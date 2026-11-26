@@ -16,7 +16,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     });
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
-    await page.goto('http://127.0.0.1:3000');
+    await page.goto('http://127.0.0.1:3000/app');
     await page.waitForFunction(() => localStorage.getItem('wordgame_state_v1'));
     await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('wordgame_state_v1'));

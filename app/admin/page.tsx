@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AdminApp from "./AdminApp";
 
-export const metadata: Metadata = { title: "Triviaverse Admin" };
+export const metadata: Metadata = { title: "Milan 777 Admin" };
 
 export default function Page() {
   return <AdminApp />;

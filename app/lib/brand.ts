@@ -1,8 +1,8 @@
 import type { State, User } from "./types";
 
 /** Name + logo shown when the app runs in Educational Quiz mode (Play Store safe build). */
-export const QUIZ_APP_NAME = "Triviaverse";
-export const QUIZ_LOGO = "/quiz-logo.png";
+export const QUIZ_APP_NAME = "Milan 777";
+export const QUIZ_LOGO = "/milan777-logo.png";
 export const QUIZ_CACHE_KEY = "wg_quiz_mode";
 
 /** Synchronously check whether Quiz mode is active on client, using localStorage cache. */

@@ -22,7 +22,7 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Matka 777 — Trusted Online Matka App & Play";
+    document.title = "Milan 777 — Trusted Online Matka App & Play";
   }, []);
 
   const toggleFaq = (index: number) => {
@@ -42,8 +42,8 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
 
   const faqs = [
     {
-      q: "How do I start playing on Matka 777?",
-      a: "Download the official Matka 777 app using the download button above, install the APK on your Android device, register your mobile number with OTP, add funds via UPI, and you can start playing in minutes."
+      q: "How do I start playing on Milan 777?",
+      a: "Download the official Milan 777 app using the download button above, install the APK on your Android device, register your mobile number with OTP, add funds via UPI, and you can start playing in minutes."
     },
     {
       q: "Is it safe to add money to my wallet?",
@@ -177,11 +177,17 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
           }
         }
         .m7-nav-link {
+          display: none;
           font-size: 0.95rem;
           font-weight: 600;
           text-decoration: none;
           color: var(--m7-muted);
           transition: color 0.2s;
+        }
+        @media (min-width: 640px) {
+          .m7-nav-link {
+            display: inline-block;
+          }
         }
         .m7-nav-link:hover {
           color: var(--m7-brand-gold);
@@ -921,11 +927,11 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img 
               src="/landing-logo.jpg" 
-              alt="Shri Kalyan Matka 777 Logo" 
+              alt="Milan 777 Logo" 
               className="m7-header-logo-img" 
             />
             <span className="m7-logo-text">
-              <span>Matka</span>
+              <span>Milan</span>
               <span className="m7-logo-badge">777</span>
             </span>
           </a>
@@ -952,15 +958,15 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img 
               src="/landing-logo.jpg" 
-              alt="Shri Kalyan - Matka 777" 
+              alt="Milan 777" 
               className="m7-hero-logo-img" 
             />
           </div>
 
           <div className="m7-hero-actions">
             <a 
-              href="/Matka777.apk" 
-              download="Matka777.apk" 
+              href="/Milan777.apk" 
+              download="Milan777.apk" 
               className="m7-download-btn"
             >
               <span className="m7-download-icon-box">
@@ -1008,7 +1014,7 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
                       <div className="m7-ap-brand">
                         <span className="m7-ap-menu-btn">☰</span>
                         <div className="m7-ap-title">
-                          <span>Matka</span>
+                          <span>Milan</span>
                           <span className="m7-ap-badge">777</span>
                         </div>
                       </div>
@@ -1020,7 +1026,7 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
 
                     {/* Marquee Notice */}
                     <div className="m7-ap-marquee">
-                      <span>✨ WELCOME TO MATKA 777 • 24x7 Instant Deposit &amp; Fast Withdrawal • Live Results</span>
+                      <span>✨ WELCOME TO MILAN 777 • 24x7 Instant Deposit &amp; Fast Withdrawal • Live Results</span>
                     </div>
 
                     {/* Quick Action Buttons */}
@@ -1143,9 +1149,9 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
         {/* Welcome Section */}
         <section className="m7-container m7-welcome">
           <div className="m7-welcome-card">
-            <h1>Welcome to Matka 777</h1>
+            <h1>Welcome to Milan 777</h1>
             <p>
-              Experience the next generation of online Matka gaming. At Matka 777, we blend tradition with cutting-edge technology to provide you with the fastest, most secure, and most transparent gaming environment in the industry.
+              Experience the next generation of online Matka gaming. At Milan 777, we blend tradition with cutting-edge technology to provide you with the fastest, most secure, and most transparent gaming environment in the industry.
             </p>
           </div>
 
@@ -1244,7 +1250,7 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
               className="m7-footer-logo-img" 
             />
             <h3 style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
-              <span>Matka</span>
+              <span>Milan</span>
               <span className="m7-logo-badge" style={{ fontSize: "1.2rem" }}>777</span>
             </h3>
             <p>Your premier destination for exciting online gaming adventures!</p>
@@ -1283,7 +1289,7 @@ export default function Matka777Landing({ onPlayOnline }: Matka777LandingProps) 
         </div>
 
         <div className="m7-footer-bottom">
-          Copyright © 2026 Matka 777. All Rights Reserved.
+          Copyright © 2026 Milan 777. All Rights Reserved.
         </div>
       </footer>
     </div>
