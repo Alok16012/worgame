@@ -93,23 +93,23 @@ export function MainSetting() {
               <Field label="AquaSMS Username">
                 <input
                   className="admin-input font-mono"
-                  placeholder="e.g. 8952074176otp"
-                  value={f.smsUsername ?? "8952074176otp"}
+                  placeholder="e.g. MohdMustejab"
+                  value={f.smsUsername ?? "MohdMustejab"}
                   onChange={(e) => setF({ ...f, smsUsername: e.target.value.trim() })}
                 />
               </Field>
               <Field label="AquaSMS API Key" className="md:col-span-2">
                 <input
                   className="admin-input font-mono"
-                  placeholder="e.g. 288171aa-5b01-4c7d-9d0a-4ac370a069d5"
-                  value={f.otpApiKey ?? "288171aa-5b01-4c7d-9d0a-4ac370a069d5"}
+                  placeholder="e.g. 0411d09b-d89e-413b-ac7d-3d78652e1234"
+                  value={f.otpApiKey ?? "0411d09b-d89e-413b-ac7d-3d78652e1234"}
                   onChange={(e) => setF({ ...f, otpApiKey: e.target.value.trim() })}
                 />
               </Field>
               <Field label="Sender Name (6 Letters)">
                 <input
                   className="admin-input uppercase font-mono"
-                  placeholder="e.g. CRTFUL (from Sender Name menu)"
+                  placeholder="e.g. YPACSL (from Sender Name menu)"
                   maxLength={6}
                   value={f.smsSenderName || ""}
                   onChange={(e) => setF({ ...f, smsSenderName: e.target.value.trim().toUpperCase() })}
