@@ -51,13 +51,9 @@ export function Auth({ onSignedIn, toast }: { onSignedIn: (uid: number) => void;
       const fresh = await reloadFromCloud();
       const currentUsers = fresh?.users || state.users;
 
-      if (currentUsers.some((u) => u.mobile === clean)) {
+      if (currentUsers.some((u) => String(u.mobile || "").replace(/\D/g, "").slice(-10) === clean)) {
         setIsSending(false);
         return toast("Mobile number already registered. Please login.", "bad");
-      }
-      if (currentUsers.some((u) => u.name.trim().toLowerCase() === cleanName.toLowerCase())) {
-        setIsSending(false);
-        return toast("This name is already registered. Please use a different name.", "bad");
       }
 
       const r = attempt((d) => registerUser(d, cleanName, clean, password));

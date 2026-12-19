@@ -440,9 +440,8 @@ export function registerUser(s: State, name: string, mobile: string, password: s
   if (!cleanName) fail("Please enter your full name");
   if (!/^[6-9]\d{9}$/.test(mobile)) fail("Please enter a valid 10-digit mobile number");
   if (password.length < 4) fail("Password must be at least 4 characters");
-  if (s.users.some((u) => u.mobile === mobile)) fail("Mobile number already registered. Please login.");
-  if (s.users.some((u) => u.name.trim().toLowerCase() === cleanName.toLowerCase())) {
-    fail("This name is already registered. Please use a different name.");
+  if (s.users.some((u) => String(u.mobile || "").replace(/\D/g, "").slice(-10) === mobile)) {
+    fail("Mobile number already registered. Please login.");
   }
   const now = `${ymd()} ${hhmm()}`;
   // Newly registered users inherit whatever mode the app is in at registration time
