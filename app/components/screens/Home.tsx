@@ -151,7 +151,9 @@ export function MarketList({ nav, cat }: { nav: Nav; cat: "starline" | "gali" })
 export function Chart({ nav, gameId }: { nav: Nav; gameId: number }) {
   const { state } = useStore();
   const g = findGame(state, gameId)!;
-  const days = Array.from({ length: 30 }, (_, i) => addDays(-i));
+  const gameResults = state.results.filter((r) => r.gameId === gameId);
+  const recent30 = Array.from({ length: 30 }, (_, i) => addDays(-i));
+  const days = Array.from(new Set([...recent30, ...gameResults.map((r) => r.date)])).sort((a, b) => b.localeCompare(a));
   return (
     <>
       <Header title={`${g.name} Chart`} onBack={nav.back} />

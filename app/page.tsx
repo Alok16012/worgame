@@ -6,34 +6,36 @@ import WordGameApp from "./components/WordGameApp";
 import Matka777Landing from "./components/Matka777Landing";
 
 export default function Page() {
-  const [mode, setMode] = useState<"app" | "landing">(() => {
-    if (typeof window === "undefined") return "landing";
-    try {
-      // 1. If running inside Capacitor Android/iOS native app -> ALWAYS show app
-      const isNative = !!(window as any).Capacitor?.isNativePlatform?.() || 
-                       (window as any).Capacitor?.platform === "android" ||
-                       (window as any).Capacitor?.platform === "ios";
-      if (isNative) return "app";
-
-      // 2. Query param ?app=1 or ?play=1 -> Force show app
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("app") === "1" || params.get("play") === "1") {
-        return "app";
-      }
-
-      // Default for web visitors -> Landing page
-      return "landing";
-    } catch {
-      return "landing";
-    }
-  });
+  const [mode, setMode] = useState<"pending" | "app" | "landing">("pending");
 
   useEffect(() => {
-    // Double check when Capacitor finishes bridge initialization
-    if (Capacitor.isNativePlatform()) {
-      setMode("app");
+    try {
+      const isNative =
+        Capacitor.isNativePlatform() ||
+        !!(window as any).Capacitor?.isNativePlatform?.() ||
+        (window as any).Capacitor?.platform === "android" ||
+        (window as any).Capacitor?.platform === "ios";
+
+      if (isNative) {
+        setMode("app");
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("app") === "1" || params.get("play") === "1") {
+        setMode("app");
+        return;
+      }
+
+      setMode("landing");
+    } catch {
+      setMode("landing");
     }
   }, []);
+
+  if (mode === "pending") {
+    return <div className="min-h-dvh bg-[#021236]" />;
+  }
 
   if (mode === "app") {
     return <WordGameApp />;

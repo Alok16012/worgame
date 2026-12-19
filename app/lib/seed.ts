@@ -87,7 +87,7 @@ export function seedState(): State {
       smsPeid: "",
       smsTemplateId: "",
       smsMessageTemplate: "{OTP} is the OTP for TatVivah Do not share it with anyone -YENEKALPACS",
-      otpEnabled: true,
+      otpEnabled: false,
       bettingDisabled: true,
       quizTitle: "Market Educational Quiz",
       quizAppName: "Milan 777",
