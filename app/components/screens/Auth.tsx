@@ -278,12 +278,6 @@ export function Auth({ onSignedIn, toast }: { onSignedIn: (uid: number) => void;
           <MessageCircle size={20} className="text-emerald-500" /> CONTACT ADMIN
         </a>
       )}
-
-      {/* Policy Links */}
-      <div className="mt-6 flex justify-center gap-5 text-xs text-white/80">
-        <a href="/privacy-policy" className="underline">Privacy Policy</a>
-        <a href="/delete-account" className="underline">Delete Account</a>
-      </div>
     </div>
   );
 }
