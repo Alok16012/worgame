@@ -14,7 +14,8 @@ export default function Page() {
         Capacitor.isNativePlatform() ||
         !!(window as any).Capacitor?.isNativePlatform?.() ||
         (window as any).Capacitor?.platform === "android" ||
-        (window as any).Capacitor?.platform === "ios";
+        (window as any).Capacitor?.platform === "ios" ||
+        (window.location.hostname === "localhost" && !window.location.port);
 
       if (isNative) {
         setMode("app");
