@@ -17,7 +17,7 @@ export function Splash({ onDone, quiz }: { onDone: () => void; quiz?: boolean })
     reloadFromCloud().catch(() => {});
     const t = window.setTimeout(() => {
       onDoneRef.current();
-    }, 1200);
+    }, 500);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -99,11 +99,24 @@ export function Auth({ onSignedIn, toast }: { onSignedIn: (uid: number) => void;
     if (!/^[6-9]\d{9}$/.test(clean)) return toast("Please enter a valid 10-digit mobile number", "bad");
     if (!password) return toast("Please enter your password", "bad");
 
+    // Fast path: if user is already in synced local state and credentials match, sign in immediately
+    const localUser = state.users.find((x) => String(x.mobile || "").replace(/\D/g, "").slice(-10) === clean);
+    if (localUser && localUser.password === password) {
+      if (localUser.status !== "active") {
+        return toast("Your account is blocked. Contact admin.", "bad");
+      }
+      const r = attempt((d) => loginUser(d, clean, password));
+      if (r.ok) {
+        reloadFromCloud().catch(() => {});
+        return onSignedIn(r.value);
+      }
+    }
+
     setIsSending(true);
     try {
       const fresh = await reloadFromCloud();
       const currentUsers = fresh?.users || state.users;
-      const u = currentUsers.find((x) => x.mobile === clean);
+      const u = currentUsers.find((x) => String(x.mobile || "").replace(/\D/g, "").slice(-10) === clean);
       if (!u) {
         setIsSending(false);
         return toast("Mobile number is not registered", "bad");

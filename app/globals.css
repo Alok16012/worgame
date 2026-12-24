@@ -30,6 +30,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  background-color: #021236;
   font-family: var(--font-poppins), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
